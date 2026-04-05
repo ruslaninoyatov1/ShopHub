@@ -1,0 +1,60 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<section class="admin-dashboard-hero">
+    <div>
+        <span class="admin-dashboard-hero__eyebrow">ShopHub boshqaruv markazi</span>
+        <h1>Asosiy modullar tezkor nazorat ostida</h1>
+        <p>Mahsulotlar, bannerlar, foydalanuvchilar va buyurtmalarni preview bilan bir joydan boshqaring.</p>
+    </div>
+    <div class="admin-dashboard-hero__links">
+        <a class="admin-quick-link" href="{% url 'admin:products_product_changelist' %}">
+            <strong>Mahsulotlar</strong>
+            <span>Katalogni yangilang</span>
+        </a>
+        <a class="admin-quick-link" href="{% url 'admin:orders_order_changelist' %}">
+            <strong>Buyurtmalar</strong>
+            <span>Statuslarni kuzating</span>
+        </a>
+        <a class="admin-quick-link" href="{% url 'admin:banners_banner_changelist' %}">
+            <strong>Bannerlar</strong>
+            <span>Carousel kontentini yangilang</span>
+        </a>
+        <a class="admin-quick-link" href="{% url 'admin:categories_category_changelist' %}">
+            <strong>Bo'limlar</strong>
+            <span>Rasmli kategoriyalarni boshqaring</span>
+        </a>
+    </div>
+</section>
+
+{% if app_list %}
+<div class="admin-app-grid">
+    {% for app in app_list %}
+    <section class="admin-app-card">
+        <div class="admin-app-card__head">
+            <h2><a href="{{ app.app_url }}">{{ app.name }}</a></h2>
+        </div>
+        <div class="admin-model-list">
+            {% for model in app.models %}
+            <div class="admin-model-row">
+                <div>
+                    <strong>{{ model.name }}</strong>
+                </div>
+                <div class="admin-model-row__actions">
+                    {% if model.admin_url %}
+                    <a href="{{ model.admin_url }}">Ro'yxat</a>
+                    {% endif %}
+                    {% if model.add_url %}
+                    <a href="{{ model.add_url }}">Yangi qo'shish</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endfor %}
+</div>
+{% else %}
+<p>Hozircha ko'rsatiladigan admin modullar topilmadi.</p>
+{% endif %}
+{% endblock %}

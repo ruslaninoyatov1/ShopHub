@@ -1,0 +1,25 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }} | ShopHub Admin{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'admin/css/custom-admin.css' %}">
+{% endblock %}
+
+{% block branding %}
+<a href="{% url 'admin:index' %}" class="admin-branding">
+    <span class="admin-branding__mark">S</span>
+    <span class="admin-branding__copy">
+        <strong>ShopHub Admin</strong>
+        <small>Ecommerce platformani qulay boshqarish markazi</small>
+    </span>
+</a>
+{% endblock %}
+
+{% block nav-global %}
+<div class="admin-header-note">
+    Preview, filter va tezkor boshqaruv bir joyda.
+</div>
+{% endblock %}

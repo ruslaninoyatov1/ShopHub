@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #111827;
+  background: #faf8ff;
+}
+
+body {
+  @apply font-sans text-ink antialiased;
+  background:
+    radial-gradient(circle at top left, rgba(124, 58, 237, 0.08), transparent 26%),
+    radial-gradient(circle at bottom right, rgba(245, 158, 11, 0.08), transparent 28%),
+    linear-gradient(180deg, #ffffff 0%, #faf8ff 100%);
+}
+
+a {
+  @apply text-inherit no-underline;
+}
+
+.container-shell {
+  @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8;
+}
+
+.surface-card {
+  @apply rounded-[28px] border border-border bg-white shadow-soft;
+}
+
+.eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.18em] text-brand-600;
+}
+
+.page-title {
+  @apply text-3xl font-extrabold tracking-tight text-ink sm:text-4xl;
+}
+
+.soft-outline {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 0 0 1px rgba(231, 229, 239, 0.9);
+}
